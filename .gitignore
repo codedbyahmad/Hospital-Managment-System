@@ -62,9 +62,13 @@ BenchmarkDotNet.Artifacts/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+build/
 
 # Runtime patient data
 patients.txt
+hospital.db
+hospital.db-shm
+hospital.db-wal
 
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt

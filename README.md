@@ -1,59 +1,68 @@
 # Hospital Management System
 
-A C++ console application for managing hospital patients and room assignments. Patient records can be added, searched, displayed, discharged, and saved between runs.
+A learning project with a local web dashboard backed by a C++ REST API and SQLite. It also retains the original Visual Studio console program.
 
-## Features
+> **Demo only:** The server listens on your own computer (`127.0.0.1`) and has no login or production security. Use fictional sample records only. Do not store real patient information or expose this server to the internet.
 
-- Add patient records with an ID, age, gender, name, and disease
-- Assign patients to available rooms across three floors
-- Search for a patient by ID
-- Display patient and room information
-- Discharge patients and release their rooms
-- Save records to `patients.txt` and load them at startup
+## Web app features
 
-## Build and run
+- Add and search patient records
+- Assign or change rooms across three floors
+- See occupied and available rooms update automatically
+- Discharge a patient and release their room
+- Save records in a local SQLite database
 
-### Visual Studio
+## Run the web app
 
-Open `Project6.sln` in Visual Studio and build the `Project6` project. Run the resulting console application from the repository root so it reads and writes `patients.txt` there.
+Requirements: CMake 3.20+, a C++17 compiler, SQLite development files, and standalone Asio. Crow v1.3.5 is fetched by CMake.
 
-### g++
-
-From the repository root, compile and run:
+On Debian or Ubuntu, install the build prerequisites:
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -pedantic src/main.cpp -o hospital-management-system
-./hospital-management-system
+sudo apt install build-essential cmake libasio-dev libsqlite3-dev
 ```
 
-The program creates `patients.txt` in the current working directory. This local data file is ignored by Git.
+Build and run from the repository root:
 
-## Menu
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+./build/hospital-server
+```
 
-1. Add a patient
-2. Assign or change a room
-3. Discharge a patient
-4. Search by patient ID
-5. Display all patients
-6. Save records
-0. Save and exit
+Open [http://127.0.0.1:18080](http://127.0.0.1:18080) in your browser. The SQLite database is created as `hospital.db` in the current directory. Set `HOSPITAL_DB_PATH` to choose another database file.
 
-There are three floors with four rooms per floor. Floor and room numbers start at `0`.
+The first CMake configure downloads Crow from GitHub, so an internet connection is needed for the initial build.
 
-## Web preview
+## API
 
-Open `web/index.html` in a browser to view the static HTML/CSS dashboard mockup. It uses example data only; the controls are not interactive and it is not connected to the C++ application yet.
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check that the server is running |
+| `GET` | `/api/patients` | List patients |
+| `POST` | `/api/patients` | Add a patient |
+| `PUT` | `/api/patients/{id}/room` | Assign or change a room |
+| `DELETE` | `/api/patients/{id}/room` | Unassign a room |
+| `DELETE` | `/api/patients/{id}` | Discharge and remove a patient |
+
+Floor and room values in the API start at `0`; the website displays them starting at `1`. Each floor has four rooms.
+
+## Original console program
+
+The Visual Studio solution `Project6.sln` still builds the original C++ console application from `src/console_main.cpp`. It uses `patients.txt` and does not share data with the web app's SQLite database.
 
 ## Project structure
 
 ```text
+CMakeLists.txt
 Project6.sln
 Project6/
   Project6.vcxproj
-  Project6.vcxproj.filters
 src/
-  main.cpp
+  console_main.cpp
+  server.cpp
 web/
+  app.js
   index.html
   styles.css
 ```
