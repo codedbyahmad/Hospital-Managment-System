@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A static interface concept for the Hospital Management System.">
+  <title>Hospital Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="CarePoint dashboard">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>CarePoint</span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span aria-hidden="true">⌂</span> Overview</a>
+        <a class="nav-link" href="#patients"><span aria-hidden="true">▤</span> Patients</a>
+        <a class="nav-link" href="#rooms"><span aria-hidden="true">▦</span> Rooms</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p>This is a visual preview. Data and controls are not connected yet.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div>
+          <strong>Admin Demo</strong>
+          <span>Preview account</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HOSPITAL MANAGEMENT</p>
+          <h1>Overview</h1>
+        </div>
+        <span class="preview-badge"><span aria-hidden="true"></span> Static preview</span>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">DASHBOARD</p>
+          <h2>Good morning, Admin</h2>
+          <p>Here is a quick look at the hospital today.</p>
+        </div>
+        <button class="primary-button" type="button" disabled title="Patient actions will be added later">
+          <span aria-hidden="true">+</span> Add patient
+        </button>
+      </section>
+
+      <section class="stats" aria-label="Hospital summary">
+        <article class="stat-card">
+          <div class="stat-icon blue" aria-hidden="true">▤</div>
+          <p>Total patients</p>
+          <strong>03</strong>
+          <span>Sample records</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green" aria-hidden="true">▦</div>
+          <p>Rooms occupied</p>
+          <strong>03 <small>/ 12</small></strong>
+          <span>Across 3 floors</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon violet" aria-hidden="true">⌕</div>
+          <p>Rooms available</p>
+          <strong>09</strong>
+          <span>Ready for assignment</span>
+        </article>
+      </section>
+
+      <section class="panel patients-panel" id="patients">
+        <div class="panel-heading">
+          <div>
+            <h2>Recent patients</h2>
+            <p>Example data for layout preview only</p>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Search patients (preview only)</span>
+            <span aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Search patients" disabled>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Patient ID</th>
+                <th scope="col">Age</th>
+                <th scope="col">Gender</th>
+                <th scope="col">Condition</th>
+                <th scope="col">Room</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="patient-id">PT-1001</span></td>
+                <td>34</td>
+                <td>F</td>
+                <td>Sample condition</td>
+                <td>Floor 1 · Room 2</td>
+                <td><span class="status admitted">Admitted</span></td>
+              </tr>
+              <tr>
+                <td><span class="patient-id">PT-1002</span></td>
+                <td>52</td>
+                <td>M</td>
+                <td>Sample condition</td>
+                <td>Floor 2 · Room 1</td>
+                <td><span class="status admitted">Admitted</span></td>
+              </tr>
+              <tr>
+                <td><span class="patient-id">PT-1003</span></td>
+                <td>27</td>
+                <td>F</td>
+                <td>Not assigned</td>
+                <td>—</td>
+                <td><span class="status waiting">Unassigned</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel rooms-panel" id="rooms">
+        <div class="panel-heading">
+          <div>
+            <h2>Room overview</h2>
+            <p>Example occupancy · 4 rooms per floor</p>
+          </div>
+          <div class="room-legend">
+            <span><i class="legend-dot occupied"></i> Occupied</span>
+            <span><i class="legend-dot available"></i> Available</span>
+          </div>
+        </div>
+        <div class="floor-grid">
+          <article class="floor-card">
+            <div class="floor-heading"><h3>Floor 1</h3><span>1 / 4 occupied</span></div>
+            <div class="room-list">
+              <span class="room">Room 1 <b>Available</b></span>
+              <span class="room occupied-room">Room 2 <b>Occupied</b></span>
+              <span class="room">Room 3 <b>Available</b></span>
+              <span class="room">Room 4 <b>Available</b></span>
+            </div>
+          </article>
+          <article class="floor-card">
+            <div class="floor-heading"><h3>Floor 2</h3><span>1 / 4 occupied</span></div>
+            <div class="room-list">
+              <span class="room occupied-room">Room 1 <b>Occupied</b></span>
+              <span class="room">Room 2 <b>Available</b></span>
+              <span class="room">Room 3 <b>Available</b></span>
+              <span class="room">Room 4 <b>Available</b></span>
+            </div>
+          </article>
+          <article class="floor-card">
+            <div class="floor-heading"><h3>Floor 3</h3><span>1 / 4 occupied</span></div>
+            <div class="room-list">
+              <span class="room">Room 1 <b>Available</b></span>
+              <span class="room">Room 2 <b>Available</b></span>
+              <span class="room occupied-room">Room 3 <b>Occupied</b></span>
+              <span class="room">Room 4 <b>Available</b></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">Hospital Management System <span>·</span> Static UI preview</footer>
+    </main>
+  </div>
+</body>
+</html>

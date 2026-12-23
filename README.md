@@ -40,6 +40,10 @@ The program creates `patients.txt` in the current working directory. This local 
 
 There are three floors with four rooms per floor. Floor and room numbers start at `0`.
 
+## Web preview
+
+Open `web/index.html` in a browser to view the static HTML/CSS dashboard mockup. It uses example data only; the controls are not interactive and it is not connected to the C++ application yet.
+
 ## Project structure
 
 ```text
@@ -49,4 +53,7 @@ Project6/
   Project6.vcxproj.filters
 src/
   main.cpp
+web/
+  index.html
+  styles.css
 ```
