@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS 
+#define _CRT_SECURE_NO_WARNINGS
 #include <iostream>
 #include <fstream>
 #include <cstring>
@@ -9,8 +9,8 @@ using namespace std;
 void displayMenu();
 void addPatient(int*& id, int*& age, char*& gender, char**& name, char**& disease, int*& floor, int*& room, int& size, int& capacity);
 void autoGrow(int*& id, int*& age, char*& gender, char**& name, char**& disease, int*& floor, int*& room, int& capacity, int size);
-void displayAllPatients(int* id, int* age, char* gender, char** name, char** disease, int* floor, int* room, int size);
-void searchPatient(int* id, int* age, char* gender, char** name, char** disease, int* floor, int* room, int size);
+void displayAllPatients(int* id, char** name, int* floor, int* room, int size);
+void searchPatient(int* id, char** name, int* floor, int size);
 void assignRoom(int* id, int* floor, int* room, int size, int** rooms, int floors, int roomsPerFloor);
 void dischargePatient(int*& id, int*& age, char*& gender, char**& name, char**& disease, int*& floor, int*& room, int& size, int& capacity, int** rooms);
 void autoShrink(int*& id, int*& age, char*& gender, char**& name, char**& disease, int*& floor, int*& room, int& capacity, int size);
@@ -48,8 +48,8 @@ int main() {
         case 1: addPatient(id, age, gender, name, disease, floor, room, size, capacity); break;
         case 2: assignRoom(id, floor, room, size, rooms, totalFloors, roomsPerFloor); break;
         case 3: dischargePatient(id, age, gender, name, disease, floor, room, size, capacity, rooms); break;
-        case 4: searchPatient(id, age, gender, name, disease, floor, room, size); break;
-        case 5: displayAllPatients(id, age, gender, name, disease, floor, room, size); break;
+        case 4: searchPatient(id, name, floor, size); break;
+        case 5: displayAllPatients(id, name, floor, room, size); break;
         case 6: saveToFile(id, age, gender, name, disease, floor, room, size); break;
         case 0: saveToFile(id, age, gender, name, disease, floor, room, size); break;
         default: cout << "Invalid Choice!\n";
@@ -181,12 +181,12 @@ void autoShrink(int*& id, int*& age, char*& gender, char**& name, char**& diseas
     }
 }
 
-void displayAllPatients(int* id, int* age, char* gender, char** name, char** disease, int* floor, int* room, int size) {
+void displayAllPatients(int* id, char** name, int* floor, int* room, int size) {
     for (int i = 0; i < size; i++)
         cout << "ID: " << id[i] << " | Name: " << name[i] << " | Floor: " << floor[i] << " Room: " << room[i] << endl;
 }
 
-void searchPatient(int* id, int* age, char* gender, char** name, char** disease, int* floor, int* room, int size) {
+void searchPatient(int* id, char** name, int* floor, int size) {
     int pid; cout << "Search ID: "; cin >> pid;
     for (int i = 0; i < size; i++)
         if (id[i] == pid) { cout << "Found: " << name[i] << " on Floor: " << floor[i] << endl; return; }

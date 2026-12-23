@@ -1,79 +1,52 @@
-A simple C++ console program to manage patients in a hospital. You can add patients, assign rooms, discharge them, search, and save their information. The system uses floors and rooms to organize patients.
+# Hospital Management System
 
-**Features**
+A C++ console application for managing hospital patients and room assignments. Patient records can be added, searched, displayed, discharged, and saved between runs.
 
-Add new patients (ID, Name, Age, Gender, Disease)
+## Features
 
-Assign floors and rooms to patients
+- Add patient records with an ID, age, gender, name, and disease
+- Assign patients to available rooms across three floors
+- Search for a patient by ID
+- Display patient and room information
+- Discharge patients and release their rooms
+- Save records to `patients.txt` and load them at startup
 
-Discharge patients and free rooms
+## Build and run
 
-Search patients by ID
+### Visual Studio
 
-Display all patients with their room and floor
+Open `Project6.sln` in Visual Studio and build the `Project6` project. Run the resulting console application from the repository root so it reads and writes `patients.txt` there.
 
-Save and load patient data from a file
+### g++
 
-Automatic memory management for patient records
+From the repository root, compile and run:
 
-**How to Use**
+```bash
+g++ -std=c++11 -Wall -Wextra -pedantic src/main.cpp -o hospital-management-system
+./hospital-management-system
+```
 
-*Compile the program*
+The program creates `patients.txt` in the current working directory. This local data file is ignored by Git.
 
-g++ -o hospital_system main.cpp
+## Menu
 
+1. Add a patient
+2. Assign or change a room
+3. Discharge a patient
+4. Search by patient ID
+5. Display all patients
+6. Save records
+0. Save and exit
 
-*Run the program*
+There are three floors with four rooms per floor. Floor and room numbers start at `0`.
 
-./hospital_system
+## Project structure
 
-
-*Menu Options*
-
-*===== HOSPITAL MANAGEMENT SYSTEM =====*
-1. Add Patient
-2. Assign Floor & Room
-3. Discharge Patient
-4. Search
-5. Display All
-6. Save
-0. Exit
-
-
-Choose the option by typing its number.
-
-Rooms are assigned only if they are available.
-
-Data is saved automatically when exiting or using “Save”.
-
-**Project Structure**
-
-main.cpp – All code is in one file.
-
-*Key functions:*
-
-addPatient() – Add patient info
-
-assignRoom() – Assign floor and room
-
-dischargePatient() – Remove a patient
-
-searchPatient() – Find a patient by ID
-
-displayAllPatients() – Show all patients
-
-saveToFile() / loadFromFile() – Save/load data
-
-autoGrow() / autoShrink() – Handle memory automatically
-
-**Future Improvements**
-
-Add a graphical interface
-
-Search by name or disease
-
-Support multiple diseases per patient
-
-Reports like floor occupancy
-
-Use a database instead of text files
+```text
+Project6.sln
+Project6/
+  Project6.vcxproj
+  Project6.vcxproj.filters
+src/
+  main.cpp
+```
